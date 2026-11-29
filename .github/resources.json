@@ -8,8 +8,8 @@
       "ref": "main",
       "sourcePath": "Filters/AWAvenue-Ads-Rule-Singbox.json",
       "metadataPath": "Filters/AWAvenue-Ads-Rule-Singbox.json",
-      "currentCommit": "a5599253ba5240e1c8dc60dfc9ddade8e7b96c79",
-      "currentSha256": "23cab6d71cc577b18d8081ad4db3a13baf2f5196378c05893494464074d04fa1"
+      "currentCommit": "02737455da627c55b636e26057a422df9a59df01",
+      "currentSha256": "6af8b301ee99487186bb102e2a1633d8832f58a41b52d811008be6f375ff7bcb"
     },
     {
       "name": "geosite/category-ads-all",
@@ -19,8 +19,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/category-ads-all.srs",
       "metadataPath": "geo/geosite/category-ads-all.json",
-      "currentCommit": "d9e3c4c09747d325d28e9bfe8829011135cfbbbf",
-      "currentSha256": "4df355d40543a0a4272be663fd479c209f765142e4bbe6aff042748c911139db"
+      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
+      "currentSha256": "b4577c0be9f56bb352a864dae752557cce1b15df2b8de3a1a0b9a84cc3e67d9f"
     },
     {
       "name": "geosite/apple-cn",
@@ -41,8 +41,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/category-ai-!cn.srs",
       "metadataPath": "geo/geosite/category-ai-!cn.json",
-      "currentCommit": "1bbe90f849505bcbcea530d8fbc127ad7877eb2a",
-      "currentSha256": "ecd8c691ff2728d4f479f621dab170c92d757ba916606efe37bf392111762dc1"
+      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
+      "currentSha256": "4eb7301e3731b08e87f54ea803c61520d846486fc29f7d2b576244cd946b0d8d"
     },
     {
       "name": "geosite/google",
@@ -52,8 +52,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/google.srs",
       "metadataPath": "geo/geosite/google.json",
-      "currentCommit": "1bbe90f849505bcbcea530d8fbc127ad7877eb2a",
-      "currentSha256": "1f1a046775fbf136da45ab4435cee9450e0b98cab1f429e79d54604f073f8b15"
+      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
+      "currentSha256": "ab93f066570c04d23b1449d08e7f9260d02e61fb746c2e842093402746d80351"
     },
     {
       "name": "geosite/geolocation-!cn",
@@ -63,8 +63,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/geolocation-!cn.srs",
       "metadataPath": "geo/geosite/geolocation-!cn.json",
-      "currentCommit": "d9e3c4c09747d325d28e9bfe8829011135cfbbbf",
-      "currentSha256": "9bcf2560e2aa40c52173a60b0ed89a383e1bc172aa69633d576505cae97176c4"
+      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
+      "currentSha256": "62db47de7ffbb618e43e3c866f3650ddef191ade7dae93a2d760f4a0f77a8e8c"
     },
     {
       "name": "geosite/cn",
@@ -74,8 +74,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/cn.srs",
       "metadataPath": "geo/geosite/cn.json",
-      "currentCommit": "1bbe90f849505bcbcea530d8fbc127ad7877eb2a",
-      "currentSha256": "66f3c2324558f166b1ecb1237fdeac29f98af8b9e84d18f501c44445f97e25be"
+      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
+      "currentSha256": "0e8a3bf62266fedd8b4dd7c11bb0bfb16ae34e86728b747179411e0dfbdcf1cb"
     },
     {
       "name": "geoip/cn",
@@ -85,8 +85,8 @@
       "ref": "sing",
       "sourcePath": "geo/geoip/cn.srs",
       "metadataPath": "geo/geoip/cn.json",
-      "currentCommit": "d9e3c4c09747d325d28e9bfe8829011135cfbbbf",
-      "currentSha256": "d5a12d61f726d63c0835fd7233de1b3186204aed51c07167f9650936224293ec"
+      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
+      "currentSha256": "1e376a84f9c85f8900838aa408d954009d21fd4822a0a43900931b79a0261be1"
     },
     {
       "name": "geoip/telegram",
@@ -104,7 +104,7 @@
     "path": "src/module/bin/sing-box",
     "repo": "reF1nd/sing-box",
     "tagPattern": "^v[0-9].*-reF1nd$",
-    "currentVersion": "v1.15.0-alpha.13-reF1nd",
+    "currentVersion": "v1.15.0-alpha.15-reF1nd",
     "buildTags": [
       "with_quic",
       "with_utls",
@@ -120,8 +120,8 @@
       "path": "src/module/webroot/sing-box-dashboard",
       "repo": "SagerNet/sing-box-dashboard",
       "ref": "gh-pages",
-      "currentCommit": "edca5a83ccd91f474d7942b990b360e12292b4a8",
-      "currentSourceCommit": "f231354bc786dfcffcf09f6ec771bc5683050194"
+      "currentCommit": "d77c2f016a7681aa1704e9f83c69139edb230c97",
+      "currentSourceCommit": "3e4bf08e5bf5b9417cf9c36e5a2d5abcb21bdd34"
     }
   ]
 }
