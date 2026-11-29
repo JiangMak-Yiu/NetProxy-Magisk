@@ -7,6 +7,8 @@ internal data class AboutUiState(
     val title: String,
     val appName: String,
     val versionName: String,
+    val kernelTitle: String,
+    val kernelVersion: String,
     val links: List<AboutLink>,
 )
 

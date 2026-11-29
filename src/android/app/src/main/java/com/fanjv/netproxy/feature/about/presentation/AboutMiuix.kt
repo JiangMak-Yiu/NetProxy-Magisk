@@ -328,6 +328,11 @@ private fun AboutContent(
                             Color.Transparent,
                         ),
                     ) {
+                        ArrowPreference(
+                            title = state.kernelTitle,
+                            summary = state.kernelVersion,
+                            onClick = { actions.onOpenLink(SING_BOX_RELEASES_URL) },
+                        )
                         state.links.forEach { link ->
                             ArrowPreference(
                                 title = link.label,

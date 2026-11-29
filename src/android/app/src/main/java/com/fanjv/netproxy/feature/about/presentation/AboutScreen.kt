@@ -24,6 +24,8 @@ internal fun AboutScreen() {
             title = stringResource(R.string.about),
             appName = stringResource(R.string.app_name),
             versionName = BuildConfig.VERSION_NAME,
+            kernelTitle = stringResource(R.string.about_kernel),
+            kernelVersion = BuildConfig.SING_BOX_VERSION,
             links = extractLinks(linksHtml),
         ),
         actions = AboutScreenActions(

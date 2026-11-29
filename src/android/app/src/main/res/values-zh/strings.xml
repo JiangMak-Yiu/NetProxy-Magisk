@@ -11,6 +11,7 @@
     <string name="app_name">NetProxy</string>
     <string name="settings">设置</string>
     <string name="about">关于</string>
+    <string name="about_kernel">sing-box 内核</string>
     <string name="save_text">保存</string>
     <string name="not_set">未设置</string>
     <string name="value_label">值</string>

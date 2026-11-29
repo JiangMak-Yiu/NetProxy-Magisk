@@ -9,6 +9,7 @@
     <string name="app_name">NetProxy</string>
     <string name="settings">Настройки</string>
     <string name="about">О приложении</string>
+    <string name="about_kernel">Ядро sing-box</string>
     <string name="save_text">Сохранить</string>
     <string name="not_set">Не задано</string>
     <string name="value_label">Значение</string>

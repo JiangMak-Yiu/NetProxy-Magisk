@@ -29,6 +29,13 @@ val managerVersion = providers.gradleProperty("netproxyManagerVersion").orNull
     ?: "8.2.0"
 val managerBuildId = providers.gradleProperty("netproxyManagerBuildId").orNull ?: "local"
 
+// sing-box 内核版本取自仓库资源清单，保证关于页展示的与打进模块的内核是同一版。
+val singBoxVersion: String = runCatching {
+    val resources = groovy.json.JsonSlurper()
+        .parse(rootProject.rootDir.parentFile.parentFile.resolve(".github/resources.json")) as Map<*, *>
+    (resources["singBox"] as Map<*, *>)["currentVersion"] as String
+}.getOrDefault("unknown")
+
 android {
     namespace = "com.fanjv.netproxy"
     compileSdk {
@@ -49,6 +56,7 @@ android {
         targetSdk = 37
         versionCode = gitCommitCount()
         versionName = if (ciManagerBuild) "$managerVersion-ci.$managerBuildId" else managerVersion
+        buildConfigField("String", "SING_BOX_VERSION", "\"$singBoxVersion\"")
         ndk {
             abiFilters += "arm64-v8a"
         }
