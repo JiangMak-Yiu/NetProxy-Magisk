@@ -9,6 +9,7 @@
     <string name="app_name">NetProxy</string>
     <string name="settings">Settings</string>
     <string name="about">About</string>
+    <string name="about_kernel">sing-box kernel</string>
     <string name="save_text">Save</string>
     <string name="not_set">Not set</string>
     <string name="value_label">Value</string>
