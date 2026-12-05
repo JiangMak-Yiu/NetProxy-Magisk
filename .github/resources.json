@@ -8,8 +8,8 @@
       "ref": "main",
       "sourcePath": "Filters/AWAvenue-Ads-Rule-Singbox.json",
       "metadataPath": "Filters/AWAvenue-Ads-Rule-Singbox.json",
-      "currentCommit": "02737455da627c55b636e26057a422df9a59df01",
-      "currentSha256": "6af8b301ee99487186bb102e2a1633d8832f58a41b52d811008be6f375ff7bcb"
+      "currentCommit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
+      "currentSha256": "13e0823aad8365aeaa6fa6008ec7e6ef9606ed4f56e88f613a75a0a0d2b54a35"
     },
     {
       "name": "geosite/category-ads-all",
@@ -41,8 +41,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/category-ai-!cn.srs",
       "metadataPath": "geo/geosite/category-ai-!cn.json",
-      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
-      "currentSha256": "4eb7301e3731b08e87f54ea803c61520d846486fc29f7d2b576244cd946b0d8d"
+      "currentCommit": "f5d01f06337525aa528b68d1ce37f673c3d1c84e",
+      "currentSha256": "307533432c2f945d43454091e98fa7a5b6106040a9404a2e632a93441746cfc2"
     },
     {
       "name": "geosite/google",
@@ -63,8 +63,8 @@
       "ref": "sing",
       "sourcePath": "geo/geosite/geolocation-!cn.srs",
       "metadataPath": "geo/geosite/geolocation-!cn.json",
-      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
-      "currentSha256": "62db47de7ffbb618e43e3c866f3650ddef191ade7dae93a2d760f4a0f77a8e8c"
+      "currentCommit": "f5d01f06337525aa528b68d1ce37f673c3d1c84e",
+      "currentSha256": "be9b333c30a22af321400ef78de46aaac7f8669619a689b388805afd913c5e9f"
     },
     {
       "name": "geosite/cn",
@@ -85,8 +85,8 @@
       "ref": "sing",
       "sourcePath": "geo/geoip/cn.srs",
       "metadataPath": "geo/geoip/cn.json",
-      "currentCommit": "a21da30d247e3a23b4193191da62e5e444a5dcda",
-      "currentSha256": "1e376a84f9c85f8900838aa408d954009d21fd4822a0a43900931b79a0261be1"
+      "currentCommit": "f5d01f06337525aa528b68d1ce37f673c3d1c84e",
+      "currentSha256": "251cacb42ff29fa37b554760dedc2ca82fe782310e799c2304b55caaabfe389a"
     },
     {
       "name": "geoip/telegram",
@@ -104,7 +104,7 @@
     "path": "src/module/bin/sing-box",
     "repo": "reF1nd/sing-box",
     "tagPattern": "^v[0-9].*-reF1nd$",
-    "currentVersion": "v1.15.0-alpha.15-reF1nd",
+    "currentVersion": "v1.15.0-alpha.16-reF1nd",
     "buildTags": [
       "with_quic",
       "with_utls",
