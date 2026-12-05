@@ -35,6 +35,7 @@ test('删除实际入站分支依赖的任一原生字段都会阻止资源更�
     const branch = source.$defs.Inbound.oneOf.find(branch => branch.properties?.type?.const === backend)
     for (const key of Object.keys(branch.properties).filter(key => !['type', 'udp_fragment', 'fakeip_icmp',
       'netns', 'auto_redirect_disable_mark_mode', 'auto_redirect_iproute2_fallback_rule_index',
+      'auto_redirect_tproxy_mark',
       'exclude_mptcp', 'loopback_address', 'udp_mapping', 'udp_filtering', 'udp_nat_max', 'multi_queue', 'platform'].includes(key))) {
       const schema = structuredClone(source)
       delete schema.$defs.Inbound.oneOf.find(branch => branch.properties?.type?.const === backend).properties[key]
