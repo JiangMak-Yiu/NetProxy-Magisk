@@ -82,6 +82,19 @@ jobs:
         with:
           name: module-package
 
+      - name: 下载本次签名的管理器安装包
+        uses: actions/download-artifact@v8
+        with:
+          name: manager-binaries
+          path: manager
+
+      - name: 准备管理器安装包
+        run: |
+          set -euo pipefail
+          apk="manager/module/NetProxy.apk"
+          test -f "$apk"
+          cp "$apk" "NetProxy-${VERSION}.apk"
+
       - name: 校验模块包与发布身份
         env:
           TAG: ${{ github.ref_name }}
@@ -125,6 +138,7 @@ jobs:
           files: |
             ${{ env.MODULE_NAME }}
             update.json
+            NetProxy-${{ env.VERSION }}.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -145,6 +159,7 @@ jobs:
 
             **直接下载:**
             [模块包](${{ github.server_url }}/${{ github.repository }}/releases/download/${{ github.ref_name }}/${{ env.MODULE_NAME }})
+            [管理器 APK](${{ github.server_url }}/${{ github.repository }}/releases/download/${{ github.ref_name }}/NetProxy-${{ env.VERSION }}.apk)
 
   kernelsu:
     name: 分发至 KernelSU Modules

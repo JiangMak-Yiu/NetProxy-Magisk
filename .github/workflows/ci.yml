@@ -93,11 +93,35 @@ jobs:
         with:
           name: module-package
 
+      - name: 下载本次签名的管理器安装包
+        uses: actions/download-artifact@v8
+        with:
+          name: manager-binaries
+          path: manager
+
       - name: 设置构建元信息
         run: |
           echo "TIMESTAMP=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
           echo "SHORT_HASH=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
           echo "COMMIT_MESSAGE=$(git log -1 --format=%s "$GITHUB_SHA")" >> "$GITHUB_ENV"
+
+      - name: 准备管理器 APK 与更新清单
+        run: |
+          set -euo pipefail
+          apk="manager/module/NetProxy.apk"
+          test -f "$apk"
+          APK_ASSET="NetProxy-${VERSION}-ci.${SHORT_HASH}.apk"
+          cp "$apk" "$APK_ASSET"
+          echo "APK_ASSET=$APK_ASSET" >> "$GITHUB_ENV"
+          jq -n \
+            --arg versionName "${VERSION}-ci.${SHORT_HASH}" \
+            --argjson versionCode "${COMMIT_COUNT}" \
+            --arg apk "$APK_ASSET" \
+            --arg sha "$GITHUB_SHA" \
+            --arg builtAt "${TIMESTAMP}" \
+            '{versionName: $versionName, versionCode: $versionCode, apk: $apk, sha: $sha, builtAt: $builtAt}' \
+            > manager-update.json
+          cat manager-update.json
 
       - name: 发布 Pre-release 到 GitHub Release
         env:
@@ -112,6 +136,8 @@ jobs:
             echo "版本: \`${VERSION}\` (build ${COMMIT_COUNT})"
             echo "构建时间: ${TIMESTAMP}"
             echo "提交: \`${SHORT_HASH}\`"
+            echo
+            echo "[模块包](${{ github.server_url }}/${{ github.repository }}/releases/download/nightly/${MODULE_NAME}) · [管理器 APK](${{ github.server_url }}/${{ github.repository }}/releases/download/nightly/${APK_ASSET})"
             echo
             echo "## 提交记录"
             echo
@@ -138,7 +164,7 @@ jobs:
             --prerelease \
             --title "nightly Pre-release" \
             --notes-file "$notes_file" \
-            "$MODULE_NAME"
+            "$MODULE_NAME" "$APK_ASSET" manager-update.json
 
       - name: Telegram 构建成功通知
         if: success()

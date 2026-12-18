@@ -10,6 +10,14 @@
     <string name="settings">Settings</string>
     <string name="about">About</string>
     <string name="about_kernel">sing-box kernel</string>
+    <string name="about_update_title">Check for updates</string>
+    <string name="about_update_summary_idle">Check the latest GitHub build</string>
+    <string name="about_update_checking">Checking\u2026</string>
+    <string name="about_update_up_to_date">Already on the latest build</string>
+    <string name="about_update_found">New build %1$s is available</string>
+    <string name="about_update_check_failed">Update check failed: %1$s</string>
+    <string name="about_update_download">Download</string>
+    <string name="about_update_close">Close</string>
     <string name="save_text">Save</string>
     <string name="not_set">Not set</string>
     <string name="value_label">Value</string>

@@ -333,6 +333,12 @@ private fun AboutContent(
                             summary = state.kernelVersion,
                             onClick = { actions.onOpenLink(SING_BOX_RELEASES_URL) },
                         )
+                        ArrowPreference(
+                            title = state.updateTitle,
+                            summary = state.updateSummary,
+                            enabled = !state.updateChecking,
+                            onClick = actions.onCheckUpdate,
+                        )
                         state.links.forEach { link ->
                             ArrowPreference(
                                 title = link.label,

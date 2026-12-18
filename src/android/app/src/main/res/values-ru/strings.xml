@@ -10,6 +10,14 @@
     <string name="settings">Настройки</string>
     <string name="about">О приложении</string>
     <string name="about_kernel">Ядро sing-box</string>
+    <string name="about_update_title">Проверить обновления</string>
+    <string name="about_update_summary_idle">Проверить последнюю сборку на GitHub</string>
+    <string name="about_update_checking">Проверка…</string>
+    <string name="about_update_up_to_date">Установлена последняя сборка</string>
+    <string name="about_update_found">Доступна новая сборка %1$s</string>
+    <string name="about_update_check_failed">Не удалось проверить обновления: %1$s</string>
+    <string name="about_update_download">Скачать</string>
+    <string name="about_update_close">Закрыть</string>
     <string name="save_text">Сохранить</string>
     <string name="not_set">Не задано</string>
     <string name="value_label">Значение</string>

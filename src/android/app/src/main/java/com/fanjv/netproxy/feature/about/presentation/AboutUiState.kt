@@ -9,6 +9,9 @@ internal data class AboutUiState(
     val versionName: String,
     val kernelTitle: String,
     val kernelVersion: String,
+    val updateTitle: String,
+    val updateSummary: String,
+    val updateChecking: Boolean,
     val links: List<AboutLink>,
 )
 
@@ -16,6 +19,7 @@ internal data class AboutUiState(
 internal data class AboutScreenActions(
     val onBack: () -> Unit,
     val onOpenLink: (String) -> Unit,
+    val onCheckUpdate: () -> Unit,
 )
 
 @Immutable
