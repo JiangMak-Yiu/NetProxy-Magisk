@@ -7,11 +7,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -73,7 +78,10 @@ import com.fanjv.netproxy.feature.theme.presentation.ThemeViewModel
 import com.fanjv.netproxy.navigation.AppDestination
 import com.fanjv.netproxy.navigation.LocalNavigator
 import com.fanjv.netproxy.navigation.MainBottomBar
+import com.fanjv.netproxy.navigation.MainNavMode
+import com.fanjv.netproxy.navigation.MainNavigationRail
 import com.fanjv.netproxy.navigation.MainPagerState
+import com.fanjv.netproxy.navigation.mainNavModeFor
 import com.fanjv.netproxy.navigation.Route.About
 import com.fanjv.netproxy.navigation.Route.Apps
 import com.fanjv.netproxy.navigation.Route.JsonEdit
@@ -363,62 +371,82 @@ private fun MainPager(
 
     val blurBackdrop = com.fanjv.netproxy.core.ui.component.rememberBlurBackdrop()
 
-    Scaffold(
-        bottomBar = {
-            MainBottomBar(
-                mainState = mainPagerState,
-                blurBackdrop = blurBackdrop,
-                items = navItems,
-                floating = themeState.floatingBottomBar,
-            )
-        }
-    ) { innerPadding ->
-        val bottomPadding = innerPadding.calculateBottomPadding()
+    // 宽屏（平板/横屏）把底部导航换成左侧导航栏。
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val navMode = mainNavModeFor(maxWidth)
+        val railLayout = navMode != MainNavMode.BottomBar
+        val expandedRailLayout = navMode == MainNavMode.RailExpanded
+        Scaffold(
+            bottomBar = {
+                if (!railLayout) {
+                    MainBottomBar(
+                        mainState = mainPagerState,
+                        blurBackdrop = blurBackdrop,
+                        items = navItems,
+                        floating = themeState.floatingBottomBar,
+                    )
+                }
+            }
+        ) { innerPadding ->
+            val bottomPadding = if (railLayout) {
+                WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+            } else {
+                innerPadding.calculateBottomPadding()
+            }
 
-        Box(modifier = Modifier) {
-            HorizontalPager(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .then(
-                        if (blurBackdrop != null) {
-                            Modifier.layerBackdrop(blurBackdrop)
-                        } else {
-                            Modifier
-                        }
-                    ),
-                state = pagerState,
-                key = { destinations[it] },
-                beyondViewportPageCount = 1,
-                userScrollEnabled = destinations.size > 1
-            ) { pageIndex ->
-                when (destinations[pageIndex]) {
-                    AppDestination.Dashboard -> CatalogDashboardScreen(
-                        bottomPadding = bottomPadding,
-                        isActive = mainPagerState.selectedPage == pageIndex,
-                        onReconnect = onReconnect,
-                        onNavigateToNodes = {
-                            val nodesIndex = destinations.indexOf(AppDestination.Nodes)
-                            if (nodesIndex != -1) {
-                                mainPagerState.animateToPage(nodesIndex)
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (railLayout) {
+                    MainNavigationRail(
+                        mainState = mainPagerState,
+                        items = navItems,
+                        expanded = expandedRailLayout,
+                    )
+                }
+                HorizontalPager(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .then(
+                            if (blurBackdrop != null) {
+                                Modifier.layerBackdrop(blurBackdrop)
+                            } else {
+                                Modifier
                             }
-                        }
-                    )
+                        ),
+                    state = pagerState,
+                    key = { destinations[it] },
+                    beyondViewportPageCount = 1,
+                    userScrollEnabled = !railLayout && destinations.size > 1
+                ) { pageIndex ->
+                    when (destinations[pageIndex]) {
+                        AppDestination.Dashboard -> CatalogDashboardScreen(
+                            bottomPadding = bottomPadding,
+                            isActive = mainPagerState.selectedPage == pageIndex,
+                            onReconnect = onReconnect,
+                            onNavigateToNodes = {
+                                val nodesIndex = destinations.indexOf(AppDestination.Nodes)
+                                if (nodesIndex != -1) {
+                                    mainPagerState.animateToPage(nodesIndex)
+                                }
+                            }
+                        )
 
-                    AppDestination.Nodes -> CatalogNodesScreen(
-                        bottomPadding = bottomPadding,
-                        isActive = mainPagerState.selectedPage == pageIndex,
-                        viewModel = catalogNodesViewModel
-                    )
+                        AppDestination.Nodes -> CatalogNodesScreen(
+                            bottomPadding = bottomPadding,
+                            isActive = mainPagerState.selectedPage == pageIndex,
+                            viewModel = catalogNodesViewModel
+                        )
 
-                    AppDestination.Subscriptions -> SubscriptionsScreen(
-                        bottomPadding = bottomPadding,
-                        isActive = mainPagerState.selectedPage == pageIndex
-                    )
+                        AppDestination.Subscriptions -> SubscriptionsScreen(
+                            bottomPadding = bottomPadding,
+                            isActive = mainPagerState.selectedPage == pageIndex
+                        )
 
-                    AppDestination.Settings -> SettingsScreen(
-                        bottomPadding = bottomPadding,
-                        isActive = mainPagerState.selectedPage == pageIndex
-                    )
+                        AppDestination.Settings -> SettingsScreen(
+                            bottomPadding = bottomPadding,
+                            isActive = mainPagerState.selectedPage == pageIndex
+                        )
+                    }
                 }
             }
         }
